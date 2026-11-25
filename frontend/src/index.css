@@ -1,1 +1,10 @@
-body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #f5f6fa; }
+nav a { margin-right: 4px; }
+.card { max-width: 420px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.card form { display: flex; flex-direction: column; gap: 8px; }
+.card input, .card select { padding: 8px; font-size: 14px; }
+.card button { padding: 10px; cursor: pointer; }
+.error { color: #c0392b; }
+.success { color: #1e8449; }
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
