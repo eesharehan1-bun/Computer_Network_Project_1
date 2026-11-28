@@ -12,6 +12,7 @@ export default function App() {
   const { user, logout } = useAuth();
   return (
     <>
+    <h1>Event Management Portal</h1>
       <nav style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         {user ? (
           <>
