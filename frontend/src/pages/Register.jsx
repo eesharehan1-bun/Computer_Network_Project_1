@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../api';
 
 export default function Register() {
-  const [username, setUsername] = useState('');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -21,14 +21,12 @@ export default function Register() {
     try {
       const res = await api('/auth/register', {
         method: 'POST',
-        body: { username, email, password },
+        body: { name, email, password },
       });
       if (res.status === 201) {
         navigate('/login');
       } else if (res.status === 400) {
-        setMessage(typeof res.error === 'string' ? res.error : 'Invalid input.');
-      } else if (res.status === 409) {
-        setMessage('Username or email already exists.');
+        setMessage(res.error || 'Invalid input.');
       } else {
         setMessage(`Server error (${res.status}). Try again later.`);
       }
@@ -42,10 +40,10 @@ export default function Register() {
     <div className="card">
       <h2>Register</h2>
       <form onSubmit={handleSubmit}>
-        <label>Username</label>
-        <input value={username} onChange={(e) => setUsername(e.target.value)} required />
+        <label>Full name</label>
+        <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={50} />
         <label>Email</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={50} />
         <label>Password</label>
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <label>Confirm password</label>
