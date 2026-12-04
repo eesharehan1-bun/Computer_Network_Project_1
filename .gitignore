@@ -1,10 +1,14 @@
-venv/
-__pycache__/
 .env
-.vscode/
-*.pem
-*.key
+**/.env
+docker/certs/
+
+# secrets and local files
+.env
+docker/certs/
 node_modules/
-dist/
-instance/
+venv/
+frontend/dist/
+__pycache__/
+user.txt
+admin.txt
 cookies.txt
